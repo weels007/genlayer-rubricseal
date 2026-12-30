@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+# Default pytest run = the two offline suites. The live suites
+# (tests/integration, tests/e2e) run explicitly via gltest.
+testpaths = ["tests/direct", "tests/adversarial"]
+markers = [
+    "direct: core behaviour, direct mode (offline)",
+    "adversarial: hostile inputs, direct mode (offline)",
+    "integration: method-level live-network tests (gltest)",
+    "e2e: full user journey, live network (gltest)",
+    "live_canonical: numbered scenarios against the pinned deployment (gltest)",
+]
